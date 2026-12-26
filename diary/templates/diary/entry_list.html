@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой дневник</title>
+</head>
+<body>
+    <h1>Мой личный дневник</h1>
+
+    <p>Добро пожаловать, {{ request.user.username }}!</p>
+
+    <a href="{% url 'logout' %}">Выйти</a>
+
+    <h2>Мои записи</h2>
+    <form method="get">
+    <input
+        type="text"
+        name="search"
+        placeholder="Поиск по записям"
+        value="{{ search }}"
+    >
+    <button type="submit">Найти</button>
+</form>
+    <a href="{% url 'entry_create' %}">Создать новую запись</a>
+
+    {% for entry in entries %}
+        <h3>{{ entry.title }}</h3>
+        <p>{{ entry.content }}</p>
+        <p>Дата создания: {{ entry.created_at }}</p>
+        <a href="{% url 'entry_edit' entry.pk %}">Редактировать</a>
+        <a href="{% url 'entry_delete' entry.pk %}">Удалить</a>
+    {% empty %}
+        <p>Записей пока нет.</p>
+    {% endfor %}
+</body>
+</html>

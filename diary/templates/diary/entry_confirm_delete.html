@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление записи</title>
+</head>
+<body>
+    <h1>Удаление записи</h1>
+
+    <p>Ты действительно хочешь удалить запись "{{ entry.title }}"?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Удалить</button>
+    </form>
+
+    <p><a href="{% url 'entry_list' %}">Отмена</a></p>
+</body>
+</html>
