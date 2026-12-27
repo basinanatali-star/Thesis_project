@@ -1,12 +1,14 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
+from django.shortcuts import get_object_or_404
 from .models import EmotionEntry, ThoughtEntry, PlanEntry
 from .forms import (
     EmotionEntryForm,
     ThoughtEntryForm,
     PlanEntryForm
 )
+
 
 
 @login_required
@@ -151,6 +153,7 @@ def plan_edit(request, pk):
         {'form': form}
     )
 
+
 @login_required
 def plan_delete(request, pk):
     entry = PlanEntry.objects.get(pk=pk, user=request.user)
@@ -200,5 +203,51 @@ def saved_entries(request):
         }
     )
 
+
 def home(request):
     return render(request, 'diary/home.html')
+
+
+@login_required
+def emotion_detail(request, pk):
+    entry = get_object_or_404(
+        EmotionEntry,
+        pk=pk,
+        user=request.user
+    )
+
+    return render(
+        request,
+        'diary/emotion_detail.html',
+        {'entry': entry}
+    )
+
+
+@login_required
+def thought_detail(request, pk):
+    entry = get_object_or_404(
+        ThoughtEntry,
+        pk=pk,
+        user=request.user
+    )
+
+    return render(
+        request,
+        'diary/thought_detail.html',
+        {'entry': entry}
+    )
+
+
+@login_required
+def plan_detail(request, pk):
+    entry = get_object_or_404(
+        PlanEntry,
+        pk=pk,
+        user=request.user
+    )
+
+    return render(
+        request,
+        'diary/plan_detail.html',
+        {'entry': entry}
+    )

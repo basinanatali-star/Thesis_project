@@ -6,7 +6,7 @@
 
 <div class="container py-5">
 
-    <h1 class="text-center mb-4"
+    <h1 class="text-center mb-3"
         style="font-family: Georgia, serif;
                font-size: 38px;
                font-style: italic;
@@ -22,165 +22,195 @@
         Всё важное, что ты хочешь сохранить.
     </p>
 
-    <!-- Поиск -->
-    <div class="card border-0 shadow-sm rounded-4 p-4 mb-5">
+    <div class="row g-4">
 
-        <form method="get">
-            <div class="input-group">
+        <!-- Боковая панель поиска -->
+        <div class="col-12 col-md-4 col-lg-3">
 
-                <input type="text"
-                       name="search"
-                       class="form-control rounded-start-pill"
-                       placeholder="Найти запись..."
-                       value="{{ search }}">
+            <div class="card border-0 shadow-sm rounded-4 p-3"
+                 style="background-color: #F4F4ED;">
 
-                <button type="submit"
-                        class="btn btn-success rounded-end-pill px-4">
-                    Найти
-                </button>
+                <h4 class="mb-3"
+                    style="font-family: Georgia, serif;
+                           color: #68765B;">
+                    Поиск
+                </h4>
+
+                <form method="get">
+
+                    <input type="text"
+                           name="search"
+                           class="form-control rounded-pill mb-3"
+                           placeholder="Найти запись..."
+                           value="{{ search }}">
+
+                    <button type="submit"
+                            class="btn btn-success rounded-pill w-100">
+                        Найти
+                    </button>
+
+                    {% if search %}
+                    <a href="{% url 'saved_entries' %}"
+                       class="btn btn-outline-secondary rounded-pill w-100 mt-2">
+                        Сбросить поиск
+                    </a>
+                    {% endif %}
+
+                </form>
 
             </div>
-        </form>
+
+        </div>
+
+        <!-- Список записей -->
+        <div class="col-12 col-md-8 col-lg-9">
+
+            <!-- Мои эмоции -->
+            {% if emotion_entries %}
+            <h2 class="mb-3"
+                style="font-family: Georgia, serif;
+                       font-style: italic;
+                       color: #68765B;">
+                Мои эмоции
+            </h2>
+
+            {% for entry in emotion_entries %}
+            <div class="card border-0 shadow-sm rounded-4 p-3 mb-2">
+
+                <p class="mb-1">
+                    <strong>Эмоция:</strong> {{ entry.emotion }}
+                </p>
+
+                <p class="text-secondary mb-1">
+                    {{ entry.situation|truncatechars:60 }}
+                </p>
+
+                <small class="text-muted">
+                    {{ entry.created_at|date:"d.m.Y H:i" }}
+                </small>
+
+                <div class="mt-2 d-flex gap-2 flex-wrap">
+
+                    <a href="{% url 'emotion_detail' entry.pk %}"
+                       class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                        Подробнее
+                    </a>
+
+                    <a href="{% url 'emotion_edit' entry.pk %}"
+                       class="btn btn-outline-success btn-sm rounded-pill px-3">
+                        Редактировать
+                    </a>
+
+                    <a href="{% url 'emotion_delete' entry.pk %}"
+                       class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                        Удалить
+                    </a>
+
+                </div>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <!-- Мои мысли -->
+            {% if thought_entries %}
+            <h2 class="mb-3 mt-4"
+                style="font-family: Georgia, serif;
+                       font-style: italic;
+                       color: #68765B;">
+                Мои мысли
+            </h2>
+
+            {% for entry in thought_entries %}
+            <div class="card border-0 shadow-sm rounded-4 p-3 mb-2">
+
+                <p class="mb-1">
+                    {{ entry.content|truncatechars:60 }}
+                </p>
+
+                <small class="text-muted">
+                    {{ entry.created_at|date:"d.m.Y H:i" }}
+                </small>
+
+                <div class="mt-2 d-flex gap-2 flex-wrap">
+
+                    <a href="{% url 'thought_detail' entry.pk %}"
+                       class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                        Подробнее
+                    </a>
+
+                    <a href="{% url 'thought_edit' entry.pk %}"
+                       class="btn btn-outline-success btn-sm rounded-pill px-3">
+                        Редактировать
+                    </a>
+
+                    <a href="{% url 'thought_delete' entry.pk %}"
+                       class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                        Удалить
+                    </a>
+
+                </div>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <!-- Мои планы -->
+            {% if plan_entries %}
+            <h2 class="mb-3 mt-4"
+                style="font-family: Georgia, serif;
+                       font-style: italic;
+                       color: #68765B;">
+                Мои планы
+            </h2>
+
+            {% for entry in plan_entries %}
+            <div class="card border-0 shadow-sm rounded-4 p-3 mb-2">
+
+                <p class="mb-1">
+                    <strong>Период:</strong>
+                    {{ entry.get_period_display }}
+                </p>
+
+                <p class="text-secondary mb-1">
+                    {{ entry.content|truncatechars:60 }}
+                </p>
+
+                <small class="text-muted">
+                    {{ entry.created_at|date:"d.m.Y H:i" }}
+                </small>
+
+                <div class="mt-2 d-flex gap-2 flex-wrap">
+
+                    <a href="{% url 'plan_detail' entry.pk %}"
+                       class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                        Подробнее
+                    </a>
+
+                    <a href="{% url 'plan_edit' entry.pk %}"
+                       class="btn btn-outline-success btn-sm rounded-pill px-3">
+                        Редактировать
+                    </a>
+
+                    <a href="{% url 'plan_delete' entry.pk %}"
+                       class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                        Удалить
+                    </a>
+
+                </div>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if not emotion_entries and not thought_entries and not plan_entries %}
+            <p class="text-center text-secondary mt-4">
+                Записи не найдены.
+            </p>
+            {% endif %}
+
+        </div>
 
     </div>
 
-    <!-- Мои эмоции -->
-    <h2 class="mb-4"
-        style="font-family: Georgia, serif;
-               font-style: italic;
-               color: #68765B;">
-        Мои эмоции
-    </h2>
-
-    {% for entry in emotion_entries %}
-
-        <div class="card border-0 shadow-sm rounded-4 p-4 mb-3">
-
-            <p><strong>Ситуация:</strong> {{ entry.situation }}</p>
-            <p><strong>Эмоция:</strong> {{ entry.emotion }}</p>
-            <p><strong>Мысль:</strong> {{ entry.thought }}</p>
-            <p><strong>Действие:</strong> {{ entry.action }}</p>
-            <p><strong>Результат:</strong> {{ entry.result }}</p>
-
-            <small class="text-muted">
-                {{ entry.created_at|date:"d.m.Y H:i" }}
-            </small>
-
-            <div class="mt-3 d-flex gap-2">
-
-                <a href="{% url 'emotion_edit' entry.pk %}"
-                   class="btn btn-outline-success btn-sm rounded-pill px-4">
-                    Редактировать
-                </a>
-
-                <a href="{% url 'emotion_delete' entry.pk %}"
-                   class="btn btn-outline-danger btn-sm rounded-pill px-4">
-                    Удалить
-                </a>
-
-            </div>
-
-        </div>
-
-    {% empty %}
-
-        <p class="text-secondary mb-4">
-            Записей об эмоциях пока нет.
-        </p>
-
-    {% endfor %}
-
-
-    <!-- Мои мысли -->
-    <h2 class="mb-4 mt-5"
-        style="font-family: Georgia, serif;
-               font-style: italic;
-               color: #68765B;">
-        Мои мысли
-    </h2>
-
-    {% for entry in thought_entries %}
-
-        <div class="card border-0 shadow-sm rounded-4 p-4 mb-3">
-
-            <p>{{ entry.content }}</p>
-
-            <small class="text-muted">
-                {{ entry.created_at|date:"d.m.Y H:i" }}
-            </small>
-
-            <div class="mt-3 d-flex gap-2">
-
-                <a href="{% url 'thought_edit' entry.pk %}"
-                   class="btn btn-outline-success btn-sm rounded-pill px-4">
-                    Редактировать
-                </a>
-
-                <a href="{% url 'thought_delete' entry.pk %}"
-                   class="btn btn-outline-danger btn-sm rounded-pill px-4">
-                    Удалить
-                </a>
-
-            </div>
-
-        </div>
-
-    {% empty %}
-
-        <p class="text-secondary mb-4">
-            Записей мыслей пока нет.
-        </p>
-
-    {% endfor %}
-
-
-    <!-- Мои планы -->
-    <h2 class="mb-4 mt-5"
-        style="font-family: Georgia, serif;
-               font-style: italic;
-               color: #68765B;">
-        Мои планы
-    </h2>
-
-    {% for entry in plan_entries %}
-
-        <div class="card border-0 shadow-sm rounded-4 p-4 mb-3">
-
-            <p>
-                <strong>Период:</strong>
-                {{ entry.get_period_display }}
-            </p>
-
-            <p>{{ entry.content }}</p>
-
-            <small class="text-muted">
-                {{ entry.created_at|date:"d.m.Y H:i" }}
-            </small>
-
-            <div class="mt-3 d-flex gap-2">
-
-                <a href="{% url 'plan_edit' entry.pk %}"
-                   class="btn btn-outline-success btn-sm rounded-pill px-4">
-                    Редактировать
-                </a>
-
-                <a href="{% url 'plan_delete' entry.pk %}"
-                   class="btn btn-outline-danger btn-sm rounded-pill px-4">
-                    Удалить
-                </a>
-
-            </div>
-
-        </div>
-
-    {% empty %}
-
-        <p class="text-secondary mb-4">
-            Записей планов пока нет.
-        </p>
-
-    {% endfor %}
-
+    <!-- Кнопка возврата -->
     <div class="text-center mt-5">
         <a href="{% url 'entry_list' %}"
            class="btn btn-outline-success rounded-pill px-5">
