@@ -1,0 +1,31 @@
+
+{% extends 'diary/base.html' %}
+
+{% block title %}Мой дневник{% endblock %}
+
+{% block content %}
+
+<div class="text-center py-4">
+
+    <div class="mb-4">
+        <img src="/static/images/diary.jpg"
+             alt="Мой дневник"
+             class="img-fluid rounded-4"
+             style="width: 100%; max-height: 480px; object-fit: cover;">
+    </div>
+
+    <h1 class="display-5 fw-semibold mb-3">
+        Твоё пространство для мыслей и чувств
+    </h1>
+
+    <p class="text-secondary mb-4">
+        Остановись на мгновение. Запиши то, что важно.
+    </p>
+
+    <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-5">
+        Начать вести дневник
+    </a>
+
+</div>
+
+{% endblock %}

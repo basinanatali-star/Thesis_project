@@ -1,19 +1,106 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Вход</title>
-</head>
-<body>
-    <h1>Вход в личный дневник</h1>
+
+{% extends 'diary/base.html' %}
+
+{% block title %}Вход в аккаунт{% endblock %}
+
+{% block content %}
+
+<style>
+    .login-card {
+        max-width: 450px;
+        margin: 30px auto;
+        padding: 40px;
+        background: #FFFFFF;
+        border: 1px solid #E5E8DF;
+        border-radius: 25px;
+    }
+
+    .login-card h2 {
+        font-family: Georgia, serif;
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    .login-card label {
+        display: block;
+        color: #53634D;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+
+    .login-card input {
+        width: 100%;
+        padding: 13px 16px;
+        border: 1px solid #DCE5D8;
+        border-radius: 15px;
+        background: #F9FAF6;
+        outline: none;
+    }
+
+    .login-card input:focus {
+        border-color: #879477;
+        background: #FFFFFF;
+    }
+
+    .login-card p {
+        margin-bottom: 20px;
+    }
+
+    .login-card .errorlist {
+        color: #B45B50;
+        font-size: 13px;
+    }
+</style>
+
+<div class="login-card">
+
+    <h2 class="text-center mb-2">С возвращением!</h2>
+
+    <p class="text-center text-secondary mb-4">
+        Войди в своё личное пространство
+    </p>
 
     <form method="post">
         {% csrf_token %}
-        {{ form.as_p }}
 
-        <button type="submit">Войти</button>
+        <div class="mb-3">
+            <label for="{{ form.username.id_for_label }}">
+                Имя пользователя
+            </label>
+            {{ form.username }}
+            {{ form.username.errors }}
+        </div>
+
+        <div class="mb-3">
+            <label for="{{ form.password.id_for_label }}">
+                Пароль
+            </label>
+            {{ form.password }}
+            {{ form.password.errors }}
+        </div>
+
+        {{ form.non_field_errors }}
+
+        <div class="text-end mb-3">
+            <a href="{% url 'password_reset' %}"
+               class="text-success text-decoration-none">
+                Забыли пароль?
+            </a>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Войти
+        </button>
     </form>
 
-    <p>Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
-</body>
-</html>
+    <div class="text-center mt-4">
+        <span class="text-secondary">Ещё нет аккаунта?</span>
+        <a href="{% url 'register' %}"
+           class="text-success text-decoration-none">
+            Зарегистрироваться
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

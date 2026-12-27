@@ -1,0 +1,84 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Мои мысли{% endblock %}
+
+{% block content %}
+
+<style>
+    textarea {
+        width: 100%;
+        min-height: 300px;
+        padding: 20px;
+        background-color: #FBFAF5;
+        border: 1px solid #DCE5D8;
+        border-radius: 18px;
+        font-family: Georgia, serif;
+        font-size: 17px;
+        line-height: 1.7;
+        resize: vertical;
+        outline: none;
+    }
+
+    textarea:focus {
+        border-color: #879477;
+        box-shadow: 0 0 8px rgba(135, 148, 119, 0.2);
+    }
+</style>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+
+                <h1 class="text-center mb-3"
+                    style="font-family: Georgia, serif;
+                           font-size: 36px;
+                           font-style: italic;
+                           color: #68765B;">
+                    Мои мысли
+                </h1>
+
+                <p class="text-center mb-4"
+                   style="font-family: Georgia, serif;
+                          font-size: 18px;
+                          font-style: italic;
+                          color: #879477;">
+                    Здесь можно записать всё, что у тебя на душе.
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label class="form-label"
+                               style="color: #68765B;">
+                            О чём ты думаешь?
+                        </label>
+
+                        {{ form.content.as_widget }}
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-3">
+                        <button type="submit"
+                                class="btn btn-success rounded-pill px-5">
+                            Сохранить
+                        </button>
+
+                        <a href="{% url 'entry_list' %}"
+                           class="btn btn-outline-success rounded-pill px-4">
+                            Назад
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

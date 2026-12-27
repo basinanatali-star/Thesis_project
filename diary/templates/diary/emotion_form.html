@@ -1,0 +1,123 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Мои эмоции{% endblock %}
+
+{% block content %}
+
+<style>
+    .emotion-card {
+        max-width: 650px;
+        margin: 20px auto;
+        padding: 40px;
+        background: #FFFFFF;
+        border: 1px solid #E5E8DF;
+        border-radius: 25px;
+    }
+
+    .emotion-card label {
+        display: block;
+        color: #53634D;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+
+    .emotion-card textarea,
+    .emotion-card input,
+    .emotion-card select {
+        width: 100%;
+        padding: 13px 16px;
+        border: 1px solid #DCE5D8;
+        border-radius: 15px;
+        background: #F9FAF6;
+        outline: none;
+    }
+
+    .emotion-card textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .emotion-card textarea:focus,
+    .emotion-card input:focus,
+    .emotion-card select:focus {
+        border-color: #879477;
+        background: #FFFFFF;
+    }
+
+    .emotion-card p {
+        margin-bottom: 20px;
+    }
+
+    .emotion-card .errorlist {
+        color: #B45B50;
+        font-size: 13px;
+    }
+</style>
+
+<div class="emotion-card">
+
+    <h2 class="text-center mb-2"
+        style="font-family: Georgia, serif;
+               font-style: italic;
+               color: #68765B;">
+        Мои эмоции
+    </h2>
+
+    <p class="text-center mb-4"
+       style="font-family: Georgia, serif;
+              font-size: 18px;
+              font-style: italic;
+              color: #879477;">
+       Прислушайся к себе и запиши свои чувства.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label>Какая ситуация произошла?</label>
+            {{ form.situation }}
+            {{ form.situation.errors }}
+        </div>
+
+        <div class="mb-3">
+            <label>Что ты почувствовал(а)?</label>
+            {{ form.emotion }}
+            {{ form.emotion.errors }}
+        </div>
+
+        <div class="mb-3">
+            <label>О чём ты подумал(а)?</label>
+            {{ form.thought }}
+            {{ form.thought.errors }}
+        </div>
+
+        <div class="mb-3">
+            <label>Как ты поступил(а)?</label>
+            {{ form.action }}
+            {{ form.action.errors }}
+        </div>
+
+        <div class="mb-3">
+            <label>Чем всё закончилось?</label>
+            {{ form.result }}
+            {{ form.result.errors }}
+        </div>
+
+        {{ form.non_field_errors }}
+
+        <button type="submit"
+                class="btn btn-success rounded-pill w-100 mt-3">
+            Сохранить запись
+        </button>
+
+        <a href="{% url 'entry_list' %}"
+           class="btn btn-outline-success rounded-pill w-100 mt-3">
+            Назад
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -4,7 +4,14 @@ from . import views
 
 urlpatterns = [
     path('', views.entry_list, name='entry_list'),
-    path('create/', views.entry_create, name='entry_create'),
-    path('<int:pk>/edit/', views.entry_edit, name='entry_edit'),
-    path('<int:pk>/delete/', views.entry_delete, name='entry_delete'),
+    path('saved/', views.saved_entries, name='saved_entries'),
+    path('emotions/create/', views.emotion_create, name='emotion_create'),
+    path('emotions/<int:pk>/edit/', views.emotion_edit, name='emotion_edit'),
+    path('emotions/<int:pk>/delete/', views.emotion_delete, name='emotion_delete'),
+    path('thoughts/create/', views.thought_create, name='thought_create'),
+    path('thoughts/<int:pk>/edit/', views.thought_edit, name='thought_edit'),
+    path('thoughts/<int:pk>/delete/', views.thought_delete, name='thought_delete'),
+    path('plans/create/', views.plan_create, name='plan_create'),
+    path('plans/<int:pk>/edit/', views.plan_edit, name='plan_edit'),
+    path('plans/<int:pk>/delete/', views.plan_delete, name='plan_delete'),
 ]
