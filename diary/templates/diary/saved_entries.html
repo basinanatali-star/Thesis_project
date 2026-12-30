@@ -14,7 +14,7 @@
         Сохранённые записи
     </h1>
 
-    <p class="text-center mb-5"
+    <p class="text-center mb-4"
        style="font-family: Georgia, serif;
               font-size: 19px;
               font-style: italic;
@@ -22,48 +22,46 @@
         Всё важное, что ты хочешь сохранить.
     </p>
 
-    <div class="row g-4">
 
-        <!-- Боковая панель поиска -->
-        <div class="col-12 col-md-4 col-lg-3">
+<!-- Поиск по записям -->
+<div class="diary-search mb-4">
 
-            <div class="card border-0 shadow-sm rounded-4 p-3"
-                 style="background-color: #F4F4ED;">
+    <details class="diary-search-panel"
+             {% if search %}open{% endif %}>
 
-                <h4 class="mb-3"
-                    style="font-family: Georgia, serif;
-                           color: #68765B;">
-                    Поиск
-                </h4>
+        <summary class="diary-search-icon">
+            <span>⌕</span>
+            Поиск
+        </summary>
 
-                <form method="get">
+        <form method="get" class="diary-search-form">
 
-                    <input type="text"
-                           name="search"
-                           class="form-control rounded-pill mb-3"
-                           placeholder="Найти запись..."
-                           value="{{ search }}">
+            <input type="text"
+                   name="search"
+                   class="form-control"
+                   placeholder="Поисковый запрос"
+                   value="{{ search }}">
 
-                    <button type="submit"
-                            class="btn btn-success rounded-pill w-100">
-                        Найти
-                    </button>
+            <button type="submit" class="diary-search-submit">
+                Найти
+            </button>
 
-                    {% if search %}
-                    <a href="{% url 'saved_entries' %}"
-                       class="btn btn-outline-secondary rounded-pill w-100 mt-2">
-                        Сбросить поиск
-                    </a>
-                    {% endif %}
+            <button type="button"
+                    class="diary-search-close"
+                    onclick="this.closest('details').removeAttribute('open')">
+                ×
+            </button>
 
-                </form>
+        </form>
 
-            </div>
+    </details>
 
-        </div>
+</div>
 
-        <!-- Список записей -->
-        <div class="col-12 col-md-8 col-lg-9">
+    <!-- Список записей -->
+    <div class="row">
+
+        <div class="col-12">
 
             <!-- Мои эмоции -->
             {% if emotion_entries %}
@@ -75,7 +73,8 @@
             </h2>
 
             {% for entry in emotion_entries %}
-            <div class="card border-0 shadow-sm rounded-4 p-3 mb-2">
+            <div class="card border-0 shadow-sm rounded-4 p-3 mb-2"
+                 style="max-width: 600px;">
 
                 <p class="mb-1">
                     <strong>Эмоция:</strong> {{ entry.emotion }}
@@ -121,7 +120,8 @@
             </h2>
 
             {% for entry in thought_entries %}
-            <div class="card border-0 shadow-sm rounded-4 p-3 mb-2">
+            <div class="card border-0 shadow-sm rounded-4 p-3 mb-2"
+                 style="max-width: 600px;">
 
                 <p class="mb-1">
                     {{ entry.content|truncatechars:60 }}
@@ -163,7 +163,8 @@
             </h2>
 
             {% for entry in plan_entries %}
-            <div class="card border-0 shadow-sm rounded-4 p-3 mb-2">
+            <div class="card border-0 shadow-sm rounded-4 p-3 mb-2"
+                 style="max-width: 600px;">
 
                 <p class="mb-1">
                     <strong>Период:</strong>
@@ -220,4 +221,97 @@
 
 </div>
 
+<style>
+    .diary-search {
+        width: 100%;
+    }
+
+    .diary-search-panel {
+        width: 100%;
+    }
+
+    .diary-search-icon {
+        list-style: none;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        color: #68765B;
+        font-family: Georgia, serif;
+        font-size: 17px;
+        padding: 8px 0;
+    }
+
+    .diary-search-icon::-webkit-details-marker {
+        display: none;
+    }
+
+    .diary-search-icon span {
+        font-size: 27px;
+    }
+
+    .diary-search-form {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 10px 0;
+        border-bottom: 1px solid #E5E5DC;
+    }
+
+    .diary-search-form input::placeholder {
+        color: #B8B8AE;
+        opacity: 1;
+    }
+    .diary-search-form input {
+        flex: 1;
+        min-width: 0;
+        border-radius: 15px;
+        border: 1px solid #D8D8D0;
+        padding: 9px 14px;
+    }
+
+    .diary-search-form input:focus {
+        border-color: #879477;
+        box-shadow: 0 0 0 2px rgba(135, 148, 119, 0.15);
+    }
+
+    .diary-search-submit {
+        border: none;
+        background-color: #68765B;
+        color: white;
+        padding: 9px 20px;
+        border-radius: 15px;
+    }
+
+    .diary-search-submit:hover {
+        background-color: #536147;
+    }
+
+    .diary-search-close {
+        border: none;
+        background: transparent;
+        color: #68765B;
+        font-size: 27px;
+        line-height: 1;
+        padding: 4px 10px;
+        cursor: pointer;
+    }
+
+    @media (max-width: 576px) {
+        .diary-search-form {
+            gap: 5px;
+        }
+
+        .diary-search-submit {
+            padding: 9px 12px;
+        }
+
+        .diary-search-form input {
+            padding: 9px 8px;
+        }
+    }
+
+</style>
 {% endblock %}
