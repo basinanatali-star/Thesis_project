@@ -1,4 +1,3 @@
-
 from django.test import TestCase
 from django.contrib.auth.models import User
 from django.urls import reverse
@@ -10,63 +9,59 @@ class DiaryTests(TestCase):
 
     def setUp(self):
         self.user = User.objects.create_user(
-            username='testuser',
-            password='testpassword123'
+            username="testuser", password="testpassword123"
         )
 
-        self.client.login(
-            username='testuser',
-            password='testpassword123'
-        )
+        self.client.login(username="testuser", password="testpassword123")
 
     def test_home_page(self):
-        response = self.client.get(reverse('home'))
+        response = self.client.get(reverse("home"))
 
         self.assertEqual(response.status_code, 200)
 
     def test_entry_list_requires_login(self):
         self.client.logout()
 
-        response = self.client.get(reverse('entry_list'))
+        response = self.client.get(reverse("entry_list"))
 
         self.assertEqual(response.status_code, 302)
 
     def test_saved_entries_page(self):
-        response = self.client.get(reverse('saved_entries'))
+        response = self.client.get(reverse("saved_entries"))
 
         self.assertEqual(response.status_code, 200)
 
     def test_create_emotion_entry(self):
         self.client.post(
-            reverse('emotion_create'),
+            reverse("emotion_create"),
             {
-                'situation': 'Тестовая ситуация',
-                'emotion': 'Радость',
-                'thought': 'Тестовая мысль',
-                'action': 'Тестовое действие',
-                'result': 'Хороший результат',
-            }
+                "situation": "Тестовая ситуация",
+                "emotion": "Радость",
+                "thought": "Тестовая мысль",
+                "action": "Тестовое действие",
+                "result": "Хороший результат",
+            },
         )
 
         self.assertEqual(EmotionEntry.objects.count(), 1)
 
     def test_create_thought_entry(self):
         self.client.post(
-            reverse('thought_create'),
+            reverse("thought_create"),
             {
-                'content': 'Моя тестовая мысль',
-            }
+                "content": "Моя тестовая мысль",
+            },
         )
 
         self.assertEqual(ThoughtEntry.objects.count(), 1)
 
     def test_create_plan_entry(self):
         self.client.post(
-            reverse('plan_create'),
+            reverse("plan_create"),
             {
-                'period': 'week',
-                'content': 'Мой тестовый план',
-            }
+                "period": "week",
+                "content": "Мой тестовый план",
+            },
         )
 
         self.assertEqual(PlanEntry.objects.count(), 1)
@@ -74,122 +69,103 @@ class DiaryTests(TestCase):
     def test_edit_emotion_entry(self):
         entry = EmotionEntry.objects.create(
             user=self.user,
-            situation='Старая ситуация',
-            emotion='Грусть',
-            thought='Старая мысль',
-            action='Старое действие',
-            result='Старый результат'
+            situation="Старая ситуация",
+            emotion="Грусть",
+            thought="Старая мысль",
+            action="Старое действие",
+            result="Старый результат",
         )
 
         self.client.post(
-            reverse('emotion_edit', args=[entry.pk]),
+            reverse("emotion_edit", args=[entry.pk]),
             {
-                'situation': 'Новая ситуация',
-                'emotion': 'Радость',
-                'thought': 'Новая мысль',
-                'action': 'Новое действие',
-                'result': 'Новый результат',
-            }
+                "situation": "Новая ситуация",
+                "emotion": "Радость",
+                "thought": "Новая мысль",
+                "action": "Новое действие",
+                "result": "Новый результат",
+            },
         )
 
         entry.refresh_from_db()
 
-        self.assertEqual(entry.emotion, 'Радость')
+        self.assertEqual(entry.emotion, "Радость")
 
     def test_edit_thought_entry(self):
-        entry = ThoughtEntry.objects.create(
-            user=self.user,
-            content='Старая мысль'
-        )
+        entry = ThoughtEntry.objects.create(user=self.user, content="Старая мысль")
 
         self.client.post(
-            reverse('thought_edit', args=[entry.pk]),
+            reverse("thought_edit", args=[entry.pk]),
             {
-                'content': 'Новая мысль',
-            }
+                "content": "Новая мысль",
+            },
         )
 
         entry.refresh_from_db()
 
-        self.assertEqual(entry.content, 'Новая мысль')
+        self.assertEqual(entry.content, "Новая мысль")
 
     def test_edit_plan_entry(self):
         entry = PlanEntry.objects.create(
-            user=self.user,
-            period='week',
-            content='Старый план'
+            user=self.user, period="week", content="Старый план"
         )
 
         self.client.post(
-            reverse('plan_edit', args=[entry.pk]),
+            reverse("plan_edit", args=[entry.pk]),
             {
-                'period': 'month',
-                'content': 'Новый план',
-            }
+                "period": "month",
+                "content": "Новый план",
+            },
         )
 
         entry.refresh_from_db()
 
-        self.assertEqual(entry.content, 'Новый план')
+        self.assertEqual(entry.content, "Новый план")
 
     def test_delete_emotion_entry(self):
         entry = EmotionEntry.objects.create(
             user=self.user,
-            situation='Ситуация',
-            emotion='Радость',
-            thought='Мысль',
-            action='Действие',
-            result='Результат'
+            situation="Ситуация",
+            emotion="Радость",
+            thought="Мысль",
+            action="Действие",
+            result="Результат",
         )
 
-        self.client.post(
-            reverse('emotion_delete', args=[entry.pk])
-        )
+        self.client.post(reverse("emotion_delete", args=[entry.pk]))
 
         self.assertEqual(EmotionEntry.objects.count(), 0)
 
     def test_delete_thought_entry(self):
-        entry = ThoughtEntry.objects.create(
-            user=self.user,
-            content='Моя мысль'
-        )
+        entry = ThoughtEntry.objects.create(user=self.user, content="Моя мысль")
 
-        self.client.post(
-            reverse('thought_delete', args=[entry.pk])
-        )
+        self.client.post(reverse("thought_delete", args=[entry.pk]))
 
         self.assertEqual(ThoughtEntry.objects.count(), 0)
 
     def test_delete_plan_entry(self):
         entry = PlanEntry.objects.create(
-            user=self.user,
-            period='week',
-            content='Мой план'
+            user=self.user, period="week", content="Мой план"
         )
 
-        self.client.post(
-            reverse('plan_delete', args=[entry.pk])
-        )
+        self.client.post(reverse("plan_delete", args=[entry.pk]))
 
         self.assertEqual(PlanEntry.objects.count(), 0)
 
     def test_user_cannot_view_another_users_emotion(self):
         another_user = User.objects.create_user(
-            username='anotheruser',
-            password='testpassword123'
+            username="anotheruser", password="testpassword123"
         )
 
         entry = EmotionEntry.objects.create(
             user=another_user,
-            situation='Чужая ситуация',
-            emotion='Грусть',
-            thought='Чужая мысль',
-            action='Чужое действие',
-            result='Чужой результат'
+            situation="Чужая ситуация",
+            emotion="Грусть",
+            thought="Чужая мысль",
+            action="Чужое действие",
+            result="Чужой результат",
         )
 
-        response = self.client.get(
-            reverse('emotion_detail', args=[entry.pk])
-        )
+        response = self.client.get(reverse("emotion_detail", args=[entry.pk]))
 
         self.assertEqual(response.status_code, 404)
