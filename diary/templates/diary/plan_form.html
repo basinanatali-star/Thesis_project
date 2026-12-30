@@ -1,0 +1,108 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Мои планы{% endblock %}
+
+{% block content %}
+
+<style>
+    .plan-card {
+        max-width: 700px;
+        margin: 20px auto;
+        padding: 40px;
+        background: #FFFFFF;
+        border: 1px solid #E5E8DF;
+        border-radius: 25px;
+    }
+
+    .plan-card label {
+        display: block;
+        color: #53634D;
+        margin-bottom: 10px;
+        font-weight: 500;
+    }
+
+    .plan-card select,
+    .plan-card textarea {
+        width: 100%;
+        padding: 14px 18px;
+        border: 1px solid #DCE5D8;
+        border-radius: 15px;
+        background: #F9FAF6;
+        color: #53634D;
+        font-size: 16px;
+        outline: none;
+    }
+
+    .plan-card textarea {
+        min-height: 280px;
+        resize: vertical;
+        line-height: 1.7;
+        font-family: Georgia, serif;
+    }
+
+    .plan-card select:focus,
+    .plan-card textarea:focus {
+        border-color: #879477;
+        background: #FFFFFF;
+        box-shadow: 0 0 8px rgba(135, 148, 119, 0.2);
+    }
+
+    .plan-card .errorlist {
+        color: #B45B50;
+        font-size: 13px;
+    }
+</style>
+
+<div class="container py-5">
+
+    <div class="plan-card">
+
+        <h1 class="text-center mb-3"
+            style="font-family: Georgia, serif;
+                   font-size: 36px;
+                   font-style: italic;
+                   color: #68765B;">
+            Мои планы
+        </h1>
+
+        <p class="text-center text-secondary mb-4"
+           style="font-family: Georgia, serif;
+                  font-style: italic;
+                  font-size: 18px;">
+            Мечтай, ставь цели и планируй своё будущее.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-4">
+                <label>На какой период ты планируешь?</label>
+                {{ form.period }}
+                {{ form.period.errors }}
+            </div>
+
+            <div class="mb-4">
+                <label>Что ты хочешь запланировать?</label>
+                {{ form.content }}
+                {{ form.content.errors }}
+            </div>
+
+            {{ form.non_field_errors }}
+
+            <button type="submit"
+                    class="btn btn-success rounded-pill w-100 mt-2">
+                Сохранить план
+            </button>
+
+            <a href="{% url 'entry_list' %}"
+               class="btn btn-outline-success rounded-pill w-100 mt-3">
+                Назад
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

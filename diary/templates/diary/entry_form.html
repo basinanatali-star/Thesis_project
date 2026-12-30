@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Новая запись</title>
+</head>
+<body>
+    <h1>Новая запись в дневнике</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Сохранить запись</button>
+    </form>
+
+    <p><a href="{% url 'entry_list' %}">Вернуться к дневнику</a></p>
+</body>
+</html>

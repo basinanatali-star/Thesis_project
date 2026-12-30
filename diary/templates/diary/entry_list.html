@@ -1,0 +1,109 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Мой дневник{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h1 class="text-center mb-5"
+        style="font-family: Georgia, serif;
+               font-size: 40px;
+               font-style: italic;
+               color: #68765B;
+               font-weight: 600;">
+        Добро пожаловать в свой мир!
+    </h1>
+        <p class="text-center mb-5"
+           style="font-family: Georgia, serif;
+                  font-size: 21px;
+                  font-style: italic;
+                  color: #879477;">
+           Здесь ты можешь сохранить свои мысли, эмоции и планы.
+        </p>
+    <div class="row g-4">
+
+        <!-- Мои эмоции -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100 p-4 text-center">
+
+                <h3 class="mb-3"
+                    style="font-family: Georgia, serif;
+                           font-style: italic;
+                           color: #68765B;
+                           font-weight: 600;">
+                    Мои эмоции
+                </h3>
+
+                <p class="text-secondary mb-4">
+                    Разберись в своих чувствах и эмоциях.
+                </p>
+
+                <a href="{% url 'emotion_create' %}"
+                   class="btn btn-success rounded-pill mt-auto">
+                    Добавить запись
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Мои мысли -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100 p-4 text-center">
+
+                <h3 class="mb-3"
+                    style="font-family: Georgia, serif;
+                           font-style: italic;
+                           color: #68765B;
+                           font-weight: 600;">
+                    Мои мысли
+                </h3>
+
+                <p class="text-secondary mb-4">
+                    Запиши всё, что хочется сохранить.
+                </p>
+
+                <a href="{% url 'thought_create' %}"
+                   class="btn btn-success rounded-pill mt-auto">
+                    Добавить запись
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Мои планы -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100 p-4 text-center">
+
+                <h3 class="mb-3"
+                    style="font-family: Georgia, serif;
+                           font-style: italic;
+                           color: #68765B;
+                           font-weight: 600;">
+                    Мои планы
+                </h3>
+
+                <p class="text-secondary mb-4">
+                    Ставь цели и планируй своё будущее.
+                </p>
+
+                <a href="{% url 'plan_create' %}"
+                   class="btn btn-success rounded-pill mt-auto">
+                    Добавить запись
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="{% url 'saved_entries' %}"
+           class="btn btn-outline-success rounded-pill px-5 py-2">
+            Перейти к сохранённым записям
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Мой дневник{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+
+    <style>
+        body {
+            background-color: #F6F4EC;
+            color: #41483D;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background-color: #DCE5D8;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: #53634D;
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: bold;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: #41483D;
+        }
+
+        .main-content {
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E8DF;
+            border-radius: 15px;
+        }
+
+        h1, h2, h3 {
+            color: #53634D;
+        }
+
+        .btn {
+            border-radius: 30px;
+            padding: 10px 24px;
+        }
+
+        .btn-primary {
+            background-color: #879477;
+            border-color: #879477;
+        }
+
+        .btn-primary:hover {
+            background-color: #68785C;
+            border-color: #68785C;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        footer {
+            color: #78816F;
+            text-align: center;
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand">
+            Мой дневник
+        </a>
+
+        <div class="ms-auto">
+            {% if user.is_authenticated %}
+                <a class="btn btn-outline-success me-2" href="{% url 'home' %}">Главная</a>
+                <a class="btn btn-outline-success me-2" href="{% url 'entry_list' %}">Мой дневник</a>
+                <a class="btn btn-outline-success" href="{% url 'logout' %}">Выйти</a>
+            {% else %}
+                <a class="btn btn-outline-success me-2"
+                   href="{% url 'login' %}">
+                    Войти
+                </a>
+
+                <a class="btn btn-success"
+                   href="{% url 'register' %}">
+                    Регистрация
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow-1">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="text-center py-4 mt-auto">
+    <p class="mb-0"
+       style="font-family: Georgia, serif;
+              font-size: 17px;
+              font-style: italic;
+              color: #879477;">
+        Мой дневник — пространство для меня
+    </p>
+</footer>
+
+</body>
+</html>
